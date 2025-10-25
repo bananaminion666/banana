@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect, useOptimistic } from 'react';
 import { useFormStatus } from 'react-dom';
-import { Send, Loader2, User } from 'lucide-react';
+import { Send, Loader2, User, Sparkles } from 'lucide-react';
 import { sendMessage, type Message } from '@/app/actions';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -36,7 +36,7 @@ export function ChatUI() {
       id: 1,
       role: 'assistant',
       content:
-        'Selamat datang! Saya Pak Purbaya, asisten AI Anda. Ada yang bisa saya bantu tentang Indonesia?',
+        'Halo! Saya Pak Purbaya, asisten AI Anda. Tanyakan apa saja tentang Indonesia dan saya akan membantu Anda.',
     },
   ]);
   const [optimisticMessages, addOptimisticMessage] = useOptimistic<
@@ -75,15 +75,16 @@ export function ChatUI() {
   };
 
   return (
-    <div className="flex flex-col h-full w-full max-w-3xl mx-auto bg-card shadow-lg rounded-xl border">
-      <header className="flex items-center p-4 border-b">
+    <div className="flex flex-col h-full w-full max-w-3xl mx-auto bg-card shadow-2xl shadow-primary/20 rounded-xl border border-primary/20">
+      <header className="flex items-center p-4 border-b border-primary/20">
         <Logo className="h-10 w-10 text-primary" />
         <div className="ml-4">
           <h1 className="text-xl font-bold font-headline text-foreground">
             Pak Purbaya AI
           </h1>
-          <p className="text-sm text-muted-foreground">
-            Asisten Informasi Indonesia
+          <p className="text-sm text-muted-foreground flex items-center gap-1.5">
+            <Sparkles className="h-3 w-3 text-primary" />
+            <span>Asisten Informasi Indonesia</span>
           </p>
         </div>
       </header>
@@ -142,7 +143,7 @@ export function ChatUI() {
         </div>
       </ScrollArea>
 
-      <footer className="p-4 border-t">
+      <footer className="p-4 border-t border-primary/20">
         <form
           ref={formRef}
           action={formAction}
