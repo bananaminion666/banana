@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useEffect, useOptimistic } from 'react';
+import React, { useRef, useEffect, useState, useOptimistic } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Send, Loader2, User, Sparkles } from 'lucide-react';
 import { sendMessage, type Message } from '@/app/actions';
@@ -39,6 +39,7 @@ export function ChatUI() {
         'Halo! Saya Pak Purbaya, asisten AI Anda. Tanyakan apa saja tentang Indonesia dan saya akan membantu Anda.',
     },
   ]);
+  const [isAiResponding, setIsAiResponding] = useState(false);
   const [optimisticMessages, addOptimisticMessage] = useOptimistic<
     Message[],
     Message
@@ -56,7 +57,7 @@ export function ChatUI() {
         behavior: 'smooth',
       });
     }
-  }, [optimisticMessages]);
+  }, [optimisticMessages, isAiResponding]);
 
   const formAction = async (formData: FormData) => {
     const query = formData.get('query') as string;
@@ -67,11 +68,14 @@ export function ChatUI() {
       role: 'user',
       content: query,
     };
+    
     addOptimisticMessage(userMessage);
+    setIsAiResponding(true);
     formRef.current?.reset();
 
     const aiResponse = await sendMessage(query);
     setMessages(prev => [...prev, userMessage, aiResponse]);
+    setIsAiResponding(false);
   };
 
   return (
@@ -125,7 +129,7 @@ export function ChatUI() {
               )}
             </div>
           ))}
-          {useFormStatus().pending && (
+          {isAiResponding && (
             <div className="flex items-start gap-3 animate-in fade-in duration-300">
               <Avatar className="h-9 w-9 border-2 border-primary/40">
                 <AvatarFallback className="bg-primary/10">
